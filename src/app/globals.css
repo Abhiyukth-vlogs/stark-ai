@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background-dark: #050505;
+  --color-card-dark: #09090b;
+  
+  --color-neon-cyan: #00f0ff;
+  --color-neon-cyan-dim: #008899;
+  --color-electric-blue: #0052ff;
+  --color-electric-blue-dim: #002d99;
+  
+  --animate-pulse-slow: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-pulse-slower: pulse-slower 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-reactor-pulse: reactor-pulse 3s infinite ease-in-out;
+  --animate-scanning: scanning 6s linear infinite;
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.35; transform: scale(1) translate(0px, 0px); }
+    50% { opacity: 0.7; transform: scale(1.15) translate(20px, -20px); }
+  }
+  @keyframes pulse-slower {
+    0%, 100% { opacity: 0.25; transform: scale(1.2) translate(0px, 0px); }
+    50% { opacity: 0.55; transform: scale(0.9) translate(-30px, 30px); }
+  }
+  @keyframes reactor-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #00f0ff); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 8px #0052ff); }
+  }
+  @keyframes scanning {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ededed;
+  --font-sans: var(--font-geist-sans), Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), SFMono-Regular, Consolas, monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 5, 5, 0.95);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.15);
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 82, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+/* Stark Grid Cyberpunk Background Effect */
+.stark-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stark-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 800px at center, transparent 30%, #050505 100%);
+  pointer-events: none;
+}
+
+/* MANDATORY GLASSMORPHISM CLASSES - DO NOT CHANGE */
+.glass3d { 
+  --filter-glass3d: blur(32px) brightness(0.85) saturate(2.5); 
+  --color-glass3d: hsl(189 80% 10% / 0.2); 
+  --noise-glass3d: url("https://www.transparenttextures.com/patterns/egg-shell.png"); 
+  position: relative; 
+  z-index: 4; 
+  box-shadow:  
+    0 0 0.75px hsl(205 20% 10% / 0.2), 
+    0.7px 0.8px 1.2px -0.4px hsl(205 20% 10% / 0.1), 
+    1.3px 1.5px 2.2px -0.8px hsl(205 20% 10% / 0.1), 
+    2.3px 2.6px 3.9px -1.2px hsl(205 20% 10% / 0.1), 
+    3.9px 4.4px 6.6px -1.7px hsl(205 20% 10% / 0.1), 
+    6.5px 7.2px 10.9px -2.1px hsl(205 20% 10% / 0.1), 
+    8px 9px 14px -2.5px hsl(205 20% 10% / 0.2); 
+  border-radius: 16px;
+}
+.glass3d::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; overflow: hidden; z-index: 3; -webkit-backdrop-filter: var(--filter-glass3d); backdrop-filter: var(--filter-glass3d); background-color: var(--color-glass3d); background-image: var(--noise-glass3d); background-size: 100px; background-repeat: repeat; }
+.glass3d::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; overflow: hidden; z-index: 5; box-shadow: inset 2px 2px 1px -3px hsl(205 20% 90% / 0.8), inset 4px 4px 2px -6px hsl(205 20% 90% / 0.3), inset 1.5px 1.5px 1.5px -0.75px hsl(205 20% 90% / 0.15), inset 1.5px 1.5px 0.25px hsl(205 20% 90% / 0.03), inset 0 0 0.25px 0.5px hsl(205 20% 90% / 0.03); }
+.glass3d > * { position: relative; z-index: 6; }
+
+/* Custom Markdown Table Styling */
+.markdown-table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  margin: 12px 0;
+  background-color: rgba(5, 5, 5, 0.5);
+  backdrop-filter: blur(8px);
+}
+.markdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.markdown-table th {
+  background-color: rgba(0, 82, 255, 0.15);
+  color: #00f0ff;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.markdown-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+}
+.markdown-table tr:last-child td {
+  border-bottom: none;
+}
+.markdown-table tr:hover td {
+  background-color: rgba(0, 240, 255, 0.03);
+  color: #ffffff;
+}
+
+/* Custom Telemetry Glow Elements */
+.glow-blur {
+  filter: blur(140px);
+  will-change: transform;
+}
